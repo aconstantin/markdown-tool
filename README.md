@@ -55,5 +55,17 @@ Image beziehen:
 docker pull ghcr.io/aconstantin/markdown-tool:latest
 ```
 
+## GitHub Pages
+
+Da die App rein statisch ist, kann sie auch ohne Container über GitHub Pages laufen.
+Der Workflow `.github/workflows/pages.yml` baut die App bei jedem Push auf `main`
+und veröffentlicht sie unter `https://aconstantin.github.io/markdown-tool/`.
+
+Einmalig einrichten: *Repository → Settings → Pages → Build and deployment →
+Source: **GitHub Actions***. Danach Workflow manuell starten oder auf `main` pushen.
+
+> Hinweis: Der Local Storage gehört zur Domain `aconstantin.github.io`. Dokumente
+> aus der Pages-Version und aus dem Container sind daher getrennt.
+
 > Hinweis: Neue Pakete in GHCR sind standardmäßig privat. Sichtbarkeit unter
 > *GitHub → Packages → markdown-tool → Package settings* anpassen.
