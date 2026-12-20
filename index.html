@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown Tool</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Markdown Tool</h1>
+          <button id="btn-new" class="btn btn-primary" title="Neues Dokument">+ Neu</button>
+        </div>
+        <ul id="doc-list" class="doc-list"></ul>
+        <p class="sidebar-hint">Alle Dokumente werden nur im Local Storage dieses Browsers gespeichert.</p>
+      </aside>
+
+      <main class="main">
+        <header class="toolbar">
+          <input id="doc-title" class="title-input" type="text" placeholder="Titel" aria-label="Dokumenttitel" />
+          <div class="toolbar-actions">
+            <label class="btn" title="Markdown-Datei hochladen">
+              Hochladen
+              <input id="file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+            </label>
+            <button id="btn-download-md" class="btn" title="Als .md herunterladen">.md</button>
+            <button id="btn-download-pdf" class="btn btn-primary" title="Als PDF herunterladen">PDF</button>
+            <div class="view-toggle" role="group" aria-label="Ansicht">
+              <button class="btn btn-small" data-view="editor">Editor</button>
+              <button class="btn btn-small" data-view="split">Geteilt</button>
+              <button class="btn btn-small" data-view="preview">Vorschau</button>
+            </div>
+            <button id="btn-delete" class="btn btn-danger" title="Dokument löschen">Löschen</button>
+          </div>
+        </header>
+
+        <section id="workspace" class="workspace view-split">
+          <div class="pane editor-pane">
+            <textarea
+              id="editor"
+              class="editor"
+              spellcheck="false"
+              placeholder="Markdown hier einfügen oder eine .md-Datei hierher ziehen …"
+            ></textarea>
+          </div>
+          <div class="pane preview-pane">
+            <article id="preview" class="markdown-body"></article>
+          </div>
+        </section>
+
+        <footer class="statusbar">
+          <span id="status">Bereit</span>
+          <span id="stats"></span>
+        </footer>
+      </main>
+    </div>
+
+    <div id="drop-overlay" class="drop-overlay" hidden>Datei hier ablegen</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
